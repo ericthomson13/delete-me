@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listCases, sendAllDrafts, type CaseRow, type SendDraftsResponse } from '$lib/api';
+  import { listCases, sendAllDrafts, type CaseRow, type SendDraftsResponse } from '#lib/api.ts';
 
   let cases = $state<CaseRow[]>([]);
   let error = $state<string | null>(null);

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listProfiles, saveProfile, type ProfileRow } from '$lib/api';
+  import { listProfiles, saveProfile, type ProfileRow } from '#lib/api.ts';
 
   let profiles = $state<ProfileRow[]>([]);
   let selectedId = $state<number | null>(null);

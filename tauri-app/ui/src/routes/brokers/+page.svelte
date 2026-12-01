@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listBrokers, type AutomationTier, type BrokerRow, type BrokerTier } from '$lib/api';
+  import { listBrokers, type AutomationTier, type BrokerRow, type BrokerTier } from '#lib/api.ts';
 
   let brokers = $state<BrokerRow[]>([]);
   let error = $state<string | null>(null);

@@ -18,7 +18,7 @@
     type PresenceCheckResponse,
     type PresenceResult,
     type ProfileRow,
-  } from '$lib/api';
+  } from '#lib/api.ts';
 
   // Profile picker
   let profiles = $state<ProfileRow[]>([]);

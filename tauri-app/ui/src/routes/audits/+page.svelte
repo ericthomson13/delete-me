@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listAllAudits, type AggregateAuditRow } from '$lib/api';
+  import { listAllAudits, type AggregateAuditRow } from '#lib/api.ts';
 
   let rows = $state<AggregateAuditRow[]>([]);
   let loading = $state(true);

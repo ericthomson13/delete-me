@@ -5,7 +5,7 @@
     evidenceDownloadUrl,
     listEvidencePackages,
     type EvidencePackageRow,
-  } from '$lib/api';
+  } from '#lib/api.ts';
 
   let rows = $state<EvidencePackageRow[]>([]);
   let loading = $state(true);

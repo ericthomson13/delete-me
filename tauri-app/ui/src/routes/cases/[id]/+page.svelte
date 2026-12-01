@@ -14,7 +14,7 @@
     type AutomationResult,
     type CaseStatus,
     type PresenceResult,
-  } from '$lib/api';
+  } from '#lib/api.ts';
 
   const caseId = $derived(Number(page.params.id));
 
