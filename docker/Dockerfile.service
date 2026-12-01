@@ -4,7 +4,7 @@
 # a slim runtime. WeasyPrint's native libs (pango/cairo) ship in the runtime
 # stage so PDF rendering works inside the container.
 
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential curl ca-certificates \
@@ -24,7 +24,7 @@ COPY docs ./docs
 RUN uv sync --extra service --frozen --no-dev
 
 
-FROM python:3.12-slim AS runtime
+FROM python:3.14-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpango-1.0-0 libpangoft2-1.0-0 \
