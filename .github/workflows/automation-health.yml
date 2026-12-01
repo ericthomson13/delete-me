@@ -24,16 +24,16 @@ concurrency:
 
 jobs:
   health:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright lacks ubuntu-26.04 (ubuntu-latest) support
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # Use github.token so the bot commit can push.
           token: ${{ github.token }}
           # Need full ref to push back.
           persist-credentials: true
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -64,7 +64,7 @@ jobs:
 
       - name: Upload screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: automation-screenshots
           path: /tmp/automation-screenshots/
