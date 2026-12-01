@@ -1,12 +1,12 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use once_cell::sync::OnceCell;
 use tauri::{AppHandle, RunEvent, State};
-use tauri_plugin_shell::process::{CommandChild, CommandEvent};
 use tauri_plugin_shell::ShellExt;
-use tokio::sync::{oneshot, Mutex};
+use tauri_plugin_shell::process::{CommandChild, CommandEvent};
+use tokio::sync::{Mutex, oneshot};
 use tokio::time::timeout;
 
 const SIDECAR_BINARY: &str = "delete-me-sidecar";
@@ -254,7 +254,7 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_listening_line, HealthAction, HealthState};
+    use super::{HealthAction, HealthState, parse_listening_line};
 
     #[test]
     fn parses_loopback_port() {

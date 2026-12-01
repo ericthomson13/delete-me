@@ -3,7 +3,7 @@ name = "delete-me-desktop"
 version = "0.0.1"
 description = "delete-me desktop shell"
 authors = ["Eric Thomson <eric.thomson13@gmail.com>"]
-edition = "2021"
+edition = "2024"
 license = "AGPL-3.0-or-later"
 
 [lib]
