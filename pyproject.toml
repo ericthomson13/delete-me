@@ -34,7 +34,7 @@ service = [
     "uvicorn[standard]>=0.55.0",
     "arq>=0.28.0",
     "argon2-cffi>=25.1",
-    "psycopg[binary]>=3.3",
+    "psycopg[binary]>=3.3.9",
 ]
 audit = ["playwright>=1.65"]
 dev = [

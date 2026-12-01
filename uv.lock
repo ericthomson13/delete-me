@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -562,7 +562,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=2.4" },
     { name = "platformdirs", specifier = ">=4.14" },
     { name = "playwright", marker = "extra == 'audit'", specifier = ">=1.65" },
-    { name = "psycopg", extras = ["binary"], marker = "extra == 'service'", specifier = ">=3.3" },
+    { name = "psycopg", extras = ["binary"], marker = "extra == 'service'", specifier = ">=3.3.9" },
     { name = "pydantic", extras = ["email"], specifier = ">=2.14" },
     { name = "pyinstaller", marker = "extra == 'dev'", specifier = ">=6.22" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2" },
