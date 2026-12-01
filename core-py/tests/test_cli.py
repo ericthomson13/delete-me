@@ -419,7 +419,6 @@ def test_audit_adapter_health_reports_each_adapter(cli_env, monkeypatch):
     """Replace production_registry with a deterministic mix so we can assert
     the three non-healthy statuses (blocked / false_positive / error) plus
     healthy in one run."""
-    from delete_me.audit.orchestrator import production_registry as _prod
     from delete_me.audit.sources.base import AuditAdapter, ListingResult
 
     class _Healthy(AuditAdapter):
@@ -430,12 +429,16 @@ def test_audit_adapter_health_reports_each_adapter(cli_env, monkeypatch):
     class _Blocked(AuditAdapter):
         source_id = "blocked_src"
         def search(self, q):
-            return ListingResult(source=self.source_id, found=False, inconclusive=True, notes="bot block")
+            return ListingResult(
+                source=self.source_id, found=False, inconclusive=True, notes="bot block"
+            )
 
     class _FalsePositive(AuditAdapter):
         source_id = "fp_src"
         def search(self, q):
-            return ListingResult(source=self.source_id, found=True, inconclusive=False, notes="matched something")
+            return ListingResult(
+                source=self.source_id, found=True, inconclusive=False, notes="matched something"
+            )
 
     class _Boom(AuditAdapter):
         source_id = "boom_src"

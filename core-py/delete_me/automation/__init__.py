@@ -17,9 +17,9 @@ Public surface:
 
 from .base import (
     AutomationUnavailable,
-    Submitter,
     SubmissionResult,
     SubmissionStatus,
+    Submitter,
 )
 from .dispatcher import dispatch, load_script
 

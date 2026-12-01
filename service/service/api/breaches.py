@@ -23,7 +23,7 @@ from delete_me.breaches.passwords import PwnedPasswordsClient
 from delete_me.db import BreachExposure, Profile
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from ._deps import get_session
 

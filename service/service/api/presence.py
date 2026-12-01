@@ -85,7 +85,9 @@ def run_presence_check(
 
     no_source = sum(1 for r in results if r.source == "(none)")
     found = sum(1 for r in results if r.found)
-    not_found = sum(1 for r in results if not r.found and not r.inconclusive and r.source != "(none)")
+    not_found = sum(
+        1 for r in results if not r.found and not r.inconclusive and r.source != "(none)"
+    )
     inconclusive = sum(1 for r in results if r.inconclusive and r.source != "(none)")
 
     return {

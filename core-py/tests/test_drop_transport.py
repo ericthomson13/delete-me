@@ -8,7 +8,6 @@ from pathlib import Path
 
 import httpx
 import pytest
-
 from delete_me.registry.loader import Broker, OptOut
 from delete_me.transport import DropSubmission, DropTransport, TransportError
 from delete_me.transport.drop import ENV_ENDPOINT, ENV_TOKEN

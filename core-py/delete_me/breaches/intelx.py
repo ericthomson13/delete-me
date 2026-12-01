@@ -44,7 +44,9 @@ class IntelXAdapter(BreachAdapter):
                 "INTELX_API_KEY not set. Get a key at https://intelx.io/account "
                 "and export INTELX_API_KEY to enable the IntelX provider."
             )
-        self.base_url = (base_url or os.environ.get("INTELX_BASE_URL") or self.DEFAULT_BASE_URL).rstrip("/")
+        self.base_url = (
+            base_url or os.environ.get("INTELX_BASE_URL") or self.DEFAULT_BASE_URL
+        ).rstrip("/")
         self.client = client or httpx.Client(
             timeout=20.0,
             headers={

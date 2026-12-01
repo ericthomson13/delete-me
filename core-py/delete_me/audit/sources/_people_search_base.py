@@ -39,6 +39,7 @@ from urllib.parse import quote_plus
 
 import httpx
 
+from .base import AuditAdapter, AuditQuery, ListingResult
 
 RATE_LIMIT_ENV = "DELETE_ME_AUDIT_RATE_LIMIT_S"
 
@@ -53,8 +54,6 @@ def _resolve_min_interval(class_default: float) -> float:
     except ValueError:
         LOG.warning("ignoring invalid %s=%r (must be a number)", RATE_LIMIT_ENV, raw)
         return class_default
-
-from .base import AuditAdapter, AuditQuery, ListingResult
 
 LOG = logging.getLogger(__name__)
 

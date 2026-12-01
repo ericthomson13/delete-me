@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from delete_me.automation import (
     AutomationUnavailable,
     SubmissionResult,
@@ -93,7 +92,6 @@ def test_automation_health_cli_dry_runs_every_tier_a_b_script() -> None:
     stub). Its dry-run returns status=submitted, so health is 1/1.
     """
     from click.testing import CliRunner
-
     from delete_me.cli.main import main as cli_main
 
     result = CliRunner().invoke(cli_main, ["automation-health", "--json"])

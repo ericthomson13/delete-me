@@ -23,7 +23,7 @@ from pydantic import ValidationError
 from sqlmodel import select
 
 from delete_me.agent_form import generate_designation
-from delete_me.audit import AuditOrchestrator, PresenceOrchestrator, latest_for_broker
+from delete_me.audit import AuditOrchestrator, PresenceOrchestrator
 from delete_me.audit.orchestrator import production_registry
 from delete_me.cases import (
     case_as_dict,
@@ -400,13 +400,19 @@ def cases_list() -> None:
     "--all-drafts",
     is_flag=True,
     default=False,
-    help="Send every case in DRAFT status (optionally filtered by --profile-id). Mutually exclusive with --case.",
+    help=(
+        "Send every case in DRAFT status (optionally filtered by --profile-id). "
+        "Mutually exclusive with --case."
+    ),
 )
 @click.option(
     "--profile-id",
     type=int,
     default=None,
-    help="With --all-drafts, scope the batch to one profile's drafts. Default: every draft regardless of profile.",
+    help=(
+        "With --all-drafts, scope the batch to one profile's drafts. "
+        "Default: every draft regardless of profile."
+    ),
 )
 @click.option(
     "--live/--dry-run",
@@ -541,7 +547,10 @@ def _send_one(
                 "action": "skipped",
                 "case_id": case.id,
                 "broker_id": case.broker_id,
-                "reason": "presence-check returned not-found for every configured source; pass --force to send anyway",
+                "reason": (
+                    "presence-check returned not-found for every configured source; "
+                    "pass --force to send anyway"
+                ),
                 "presence": [_presence_row(r) for r in presence],
             }
 
@@ -862,7 +871,8 @@ def breach_check_cmd(emails: tuple[str, ...], as_json: bool) -> None:
         targets = list(emails) if emails else ([profile.email] if profile.email else [])
         if not targets:
             click.echo(
-                "error: no email to check. Pass --email or set one via `delete-me init --email ...`.",
+                "error: no email to check. Pass --email or set one via "
+                "`delete-me init --email ...`.",
                 err=True,
             )
             sys.exit(2)
@@ -970,7 +980,10 @@ def password_check_cmd(from_stdin: bool) -> None:
         click.echo("not found in HIBP's breach corpus")
     else:
         click.echo(f"FOUND — this password has been seen {count:,} time(s) in known breaches")
-        click.echo("Treat it as compromised. Change it everywhere you've used it and switch to a password manager.")
+        click.echo(
+            "Treat it as compromised. Change it everywhere you've used it "
+            "and switch to a password manager."
+        )
         sys.exit(1)
 
 
@@ -1028,7 +1041,9 @@ def audit_due_cmd(limit: int) -> None:
 
 
 @main.command("audit-adapter-health")
-@click.option("--json", "as_json", is_flag=True, help="Emit JSON instead of a human-readable table.")
+@click.option(
+    "--json", "as_json", is_flag=True, help="Emit JSON instead of a human-readable table."
+)
 def audit_adapter_health_cmd(as_json: bool) -> None:
     """Dry-run every audit adapter against a synthetic profile; report status per source.
 
@@ -1109,7 +1124,9 @@ def audit_adapter_health_cmd(as_json: bool) -> None:
 
 
 @main.command("automation-health")
-@click.option("--json", "as_json", is_flag=True, help="Emit JSON instead of a human-readable table.")
+@click.option(
+    "--json", "as_json", is_flag=True, help="Emit JSON instead of a human-readable table."
+)
 @click.option(
     "--screenshot-dir",
     type=click.Path(file_okay=False, path_type=Path),

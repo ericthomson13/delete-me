@@ -173,7 +173,10 @@ def bump_last_pass(broker_id: str, source_id: str, today: str) -> bool:
 
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
-        print("usage: audit_adapter_health_followup.py <path-to-audit-health.json>", file=sys.stderr)
+        print(
+            "usage: audit_adapter_health_followup.py <path-to-audit-health.json>",
+            file=sys.stderr,
+        )
         return 2
 
     data = json.loads(Path(argv[1]).read_text())

@@ -35,7 +35,8 @@ STRIKE_FILL = (124, 58, 237, 255)  # --accent (#7c3aed)
 LETTER = "M"
 LETTER_SIZE = 720  # tuned so the M nearly fills the panel
 STRIKE_THICKNESS = 56
-STRIKE_ROTATION_DEG = -7  # matches the .brand .erased ::after rotate(-3deg) feel, slightly stronger at icon scale
+# matches the .brand .erased ::after rotate(-3deg) feel, slightly stronger at icon scale
+STRIKE_ROTATION_DEG = -7
 
 
 def _resolve_font() -> ImageFont.FreeTypeFont:
@@ -105,7 +106,10 @@ def main(argv: list[str]) -> int:
     if len(argv) > 1:
         out = Path(argv[1])
     else:
-        out = Path(__file__).resolve().parent.parent / "tauri-app" / "src-tauri" / "icons" / "source.png"
+        out = (
+            Path(__file__).resolve().parent.parent
+            / "tauri-app" / "src-tauri" / "icons" / "source.png"
+        )
     render(out)
     return 0
 

@@ -5,13 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from sqlmodel import Session, SQLModel, create_engine
-
 from delete_me import cases as cases_mod
 from delete_me.cases import submit_via_drop, upsert_profile
 from delete_me.db import CaseStatus
 from delete_me.letters.engine import ConsumerProfile
 from delete_me.transport import DropTransport
+from sqlmodel import Session, SQLModel, create_engine
 
 from .test_drop_transport import fixture_drop_broker
 

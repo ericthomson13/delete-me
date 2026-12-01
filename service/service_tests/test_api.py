@@ -146,7 +146,6 @@ def test_drop_submit_happy_path(
     # Stand up a DROP-eligible broker via monkeypatch — none of the real
     # registry entries have calprivacy_id populated yet.
     from delete_me import cases as cases_mod
-
     from tests.test_drop_transport import fixture_drop_broker  # noqa: E402
 
     monkeypatch.setattr(

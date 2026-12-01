@@ -13,7 +13,6 @@ import socket
 import sys
 
 import uvicorn
-
 from service.app import app
 
 

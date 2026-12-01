@@ -58,7 +58,9 @@ class _FakeClient:
         self.responses = list(responses)
         self.calls: list[tuple[str, str, dict, dict]] = []
 
-    def _take(self, method: str, url: str, params: dict | None, json_body: dict | None) -> httpx.Response:
+    def _take(
+        self, method: str, url: str, params: dict | None, json_body: dict | None
+    ) -> httpx.Response:
         self.calls.append((method, url, dict(params or {}), dict(json_body or {})))
         if not self.responses:
             raise AssertionError(f"unexpected extra {method}: {url}")
