@@ -30,13 +30,13 @@ dependencies = [
 
 [project.optional-dependencies]
 service = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.165.1",
     "uvicorn[standard]>=0.55.0",
     "arq>=0.28.0",
     "argon2-cffi>=25.1",
     "psycopg[binary]>=3.3",
 ]
-audit = ["playwright>=1.65"]
+audit = ["playwright>=1.65.3"]
 dev = [
     "pytest>=9.2",
     "pytest-cov>=7.1",
