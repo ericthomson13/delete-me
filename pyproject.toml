@@ -18,30 +18,30 @@ classifiers = [
 ]
 dependencies = [
     "pydantic[email]>=2.14",
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.5",
     "jinja2>=3.1",
     "click>=8.5",
     "jsonschema>=4.26",
     "weasyprint>=70.0",
-    "platformdirs>=4.14",
-    "sqlmodel>=0.0.50",
+    "platformdirs>=4.16.0",
+    "sqlmodel>=0.0.51",
     "httpx>=0.29.0",
 ]
 
 [project.optional-dependencies]
 service = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.168.3",
     "uvicorn[standard]>=0.55.0",
     "arq>=0.28.0",
     "argon2-cffi>=25.1",
     "psycopg[binary]>=3.3",
 ]
-audit = ["playwright>=1.65"]
+audit = ["playwright>=1.66.0"]
 dev = [
     "pytest>=9.2",
     "pytest-cov>=7.1",
-    "ruff>=0.17.6",
-    "mypy>=2.4",
+    "ruff>=0.17.8",
+    "mypy>=2.5.0",
     "pyinstaller>=6.22",
 ]
 
