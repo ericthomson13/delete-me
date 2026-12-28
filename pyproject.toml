@@ -24,19 +24,19 @@ dependencies = [
     "jsonschema>=4.26",
     "weasyprint>=70.0",
     "platformdirs>=4.16.0",
-    "sqlmodel>=0.0.51",
+    "sqlmodel>=0.0.52",
     "httpx>=0.29.0",
 ]
 
 [project.optional-dependencies]
 service = [
-    "fastapi>=0.168.3",
+    "fastapi>=0.168.4",
     "uvicorn[standard]>=0.55.0",
     "arq>=0.28.0",
     "argon2-cffi>=25.1",
     "psycopg[binary]>=3.3.9",
 ]
-audit = ["playwright>=1.66.0"]
+audit = ["playwright>=1.66.1"]
 dev = [
     "pytest>=9.2",
     "pytest-cov>=7.1",
